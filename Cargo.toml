@@ -1,0 +1,123 @@
+[package]
+name = "aurora360"
+version = "0.1.0"
+edition = "2021"
+authors = ["Aurora360 Team"]
+description = "Xbox 360 emulator focused on Aurora Dashboard compatibility"
+license = "MIT"
+repository = "https://github.com/jd-wb/Aurora360"
+
+[dependencies]
+# Core dependencies - only what we actually need
+anyhow = "1.0"
+thiserror = "1.0"
+log = { version = "0.4", optional = true }
+env_logger = { version = "0.10", optional = true }
+clap = { version = "4.0", features = ["derive"] }
+once_cell = "1.19"
+
+# Memory and file handling
+byteorder = "1.4"
+memmap2 = "0.9"
+
+# Graphics - using winit + wgpu for real rendering
+winit = { version = "0.29", optional = true }
+wgpu = { version = "0.19", optional = true }
+wgpu-hal = { version = "0.19", optional = true }
+wgpu-types = { version = "0.19", optional = true }
+
+# Audio - basic audio support
+cpal = { version = "0.15", optional = true }
+
+# Crypto for XEX decryption
+aes = "0.8"
+sha1 = "0.10"
+
+# Utilities
+chrono = "0.4"
+num_cpus = "1.0"
+image = "0.24"
+
+[dev-dependencies]
+criterion = "0.5"
+tempfile = "3.0"
+
+[features]
+default = ["gpu", "audio", "logging"]
+gpu = ["wgpu", "winit"]
+audio = ["cpal"]
+logging = ["log", "env_logger"]
+
+[[bin]]
+name = "aurora360"
+path = "src/main.rs"
+
+[[bin]]
+name = "debug_test"
+path = "src/bin/debug_test.rs"
+
+[[bin]]
+name = "bit_debug"
+path = "src/bin/bit_debug.rs"
+
+[[bin]]
+name = "step_debug"
+path = "src/bin/step_debug.rs"
+
+[[bin]]
+name = "gpu_test"
+path = "src/bin/gpu_test.rs"
+
+[[bin]]
+name = "simple_test"
+path = "src/bin/simple_test.rs"
+
+[[bin]]
+name = "assembler_test"
+path = "src/bin/assembler_test.rs"
+
+[[bin]]
+name = "ppc_run"
+path = "src/bin/ppc_run.rs"
+
+[[bin]]
+name = "xex_runner"
+path = "src/bin/xex_runner.rs"
+
+[[bin]]
+name = "xex_test"
+path = "src/bin/xex_test.rs"
+
+[[example]]
+name = "tri"
+path = "examples/tri.rs"
+
+[[example]]
+name = "cube_demo"
+path = "examples/cube_demo.rs"
+
+[[example]]
+name = "simple_demo"
+path = "examples/simple_demo.rs"
+
+[[example]]
+name = "xex_test"
+path = "examples/xex_test.rs"
+
+[[example]]
+name = "aurora_test"
+path = "examples/aurora_test.rs"
+
+[[example]]
+name = "aurora_live"
+path = "examples/aurora_live.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = true 

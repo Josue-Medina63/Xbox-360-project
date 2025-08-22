@@ -1,0 +1,9 @@
+# Simple test XEX file
+# This is a minimal XEX file for testing the loader
+# Magic: XEX2 (0x58455832)
+# Entry point: 0x80000000
+# Stack size: 0x1000
+# Heap size: 0x1000
+
+# Binary data would go here in a real XEX file
+# For now, this is just a placeholder 

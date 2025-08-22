@@ -1,0 +1,35 @@
+# Simple PowerPC test program - no infinite loops
+# This demonstrates basic arithmetic and logic operations
+
+# Initialize registers
+addi r3, r0, 10      # r3 = 0 + 10 = 10
+addi r4, r0, 5       # r4 = 0 + 5 = 5
+
+# Perform arithmetic operations
+add r5, r3, r4       # r5 = r3 + r4 = 15
+subi r6, r5, 3       # r6 = r5 - 3 = 12
+
+# Bitwise operations
+ori r7, r0, 0x1234   # r7 = 0 | 0x1234 = 0x1234
+andi r8, r7, 0xFF    # r8 = r7 & 0xFF = 0x34
+
+# Comparison and branching
+cmpwi cr0, r5, 15    # Compare r5 with 15 (should be equal)
+beq +8               # Branch if equal, skip next instruction
+addi r9, r0, 1       # r9 = 1 (should be skipped if branch taken)
+addi r10, r0, 2      # r10 = 2 (target of branch)
+
+# Simple loop (3 iterations)
+addi r11, r0, 3      # r11 = 3 (loop counter)
+loop_start:
+subi r11, r11, 1     # Decrement counter
+cmpwi cr0, r11, 0    # Compare counter with 0
+bne -8                # Branch back if not zero
+
+# Final operations
+addi r12, r0, 42     # r12 = 42 (function result)
+addi r13, r0, 100    # r13 = 100
+add r14, r12, r13    # r14 = r12 + r13 = 142
+
+# End program (no infinite loop)
+addi r15, r0, 255    # r15 = 255 (exit code) 

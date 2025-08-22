@@ -1,0 +1,19 @@
+# Simple test XEX file for Aurora360 emulator
+# This is a minimal XEX file with basic PowerPC instructions
+
+# XEX2 Header (little-endian)
+# Magic: XEX2 (0x58455832)
+# Entry point: 0x80001000
+# Base address: 0x80000000
+# Stack size: 0x10000 (64KB)
+# Heap size: 0x10000 (64KB)
+
+# Note: This is a simplified representation for testing
+# In a real XEX file, this would be binary data
+
+# Test instructions to execute:
+# - nop (0x00000000)
+# - addi r3, r0, 42 (add immediate)
+# - b 0x80001000 (branch to self - infinite loop)
+
+# For now, we'll test with the existing emulator functionality 

@@ -1,0 +1,53 @@
+# Rust build artifacts
+/target/
+**/*.rs.bak
+**/*.d
+**/*.o
+**/*.exe
+**/*.pdb
+**/*.rlib
+**/*.rmeta
+
+# Cargo (keep Cargo.lock for reproducible builds)
+# Cargo.lock
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test files
+test_iso.zip
+test.xex
+
+# Aurora files (keep only source)
+AURORA FILES/
+test_iso_structure/
+
+# Build artifacts
+*.dll
+*.so
+*.dylib
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+# Temporary files
+*.tmp
+*.temp 

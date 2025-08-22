@@ -1,0 +1,39 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# Find dependencies
+find_dependency(Threads REQUIRED)
+find_dependency(ZLIB REQUIRED)
+
+# Include the targets file
+include("${CMAKE_CURRENT_LIST_DIR}/Aurora360TracerTargets.cmake")
+
+# Set package variables
+set(Aurora360Tracer_VERSION "@Aurora360Tracer_VERSION@")
+set(Aurora360Tracer_VERSION_MAJOR "@Aurora360Tracer_VERSION_MAJOR@")
+set(Aurora360Tracer_VERSION_MINOR "@Aurora360Tracer_VERSION_MINOR@")
+set(Aurora360Tracer_VERSION_PATCH "@Aurora360Tracer_VERSION_PATCH@")
+
+# Check if the requested version is compatible
+check_required_components(Aurora360Tracer)
+
+# Set include directories
+set(Aurora360Tracer_INCLUDE_DIRS "@PACKAGE_INCLUDE_INSTALL_DIR@")
+set(Aurora360Tracer_LIBRARY_DIRS "@PACKAGE_LIB_INSTALL_DIR@")
+
+# Export variables for use in other projects
+set(Aurora360Tracer_FOUND TRUE)
+set(Aurora360Tracer_LIBRARIES aurora360_tracer)
+set(Aurora360Tracer_INCLUDE_DIRS "@PACKAGE_INCLUDE_INSTALL_DIR@")
+
+# Print status message
+if(Aurora360Tracer_FOUND AND NOT Aurora360Tracer_FIND_QUIETLY)
+    message(STATUS "Found Aurora360Tracer: ${Aurora360Tracer_LIBRARIES}")
+    message(STATUS "  Version: ${Aurora360Tracer_VERSION}")
+    message(STATUS "  Include directories: ${Aurora360Tracer_INCLUDE_DIRS}")
+    message(STATUS "  Library directories: ${Aurora360Tracer_LIBRARY_DIRS}")
+endif()
+
+# Mark as advanced
+mark_as_advanced(Aurora360Tracer_INCLUDE_DIRS Aurora360Tracer_LIBRARY_DIRS) 

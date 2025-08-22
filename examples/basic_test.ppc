@@ -1,0 +1,27 @@
+# Basic PowerPC test program - no branches or loops
+# This demonstrates basic arithmetic and logic operations
+
+# Initialize registers
+addi r3, r0, 10      # r3 = 0 + 10 = 10
+addi r4, r0, 5       # r4 = 0 + 5 = 5
+
+# Perform arithmetic operations
+add r5, r3, r4       # r5 = r3 + r4 = 15
+subi r6, r5, 3       # r6 = r5 - 3 = 12
+
+# Bitwise operations
+ori r7, r0, 0x1234   # r7 = 0 | 0x1234 = 0x1234
+andi r8, r7, 0xFF    # r8 = r7 & 0xFF = 0x34
+
+# More arithmetic
+addi r9, r0, 100     # r9 = 100
+addi r10, r0, 200    # r10 = 200
+add r11, r9, r10     # r11 = r9 + r10 = 300
+
+# Final operations
+addi r12, r0, 42     # r12 = 42
+addi r13, r0, 58     # r13 = 58
+add r14, r12, r13    # r14 = r12 + r13 = 100
+
+# End program (no branches)
+addi r15, r0, 255    # r15 = 255 (exit code) 
